@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GradeBattle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>GradeBattle</h1>
+    <p id="message" role="alert" hidden></p>
+
+    <section>
+      <h2 id="form-title">New card</h2>
+      <form id="card-form" novalidate>
+        <input name="player" placeholder="Nickname">
+        <input name="subject" placeholder="Subject">
+        <input name="score" type="number" placeholder="Score">
+        <select name="type">
+          <option value="weekly">weekly</option>
+          <option value="midterm">midterm</option>
+          <option value="endterm">endterm</option>
+          <option value="final">final</option>
+        </select>
+        <label><input name="used" type="checkbox"> used</label>
+        <button>Save</button>
+        <button type="button" id="cancel" hidden>Cancel</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Cards</h2>
+      <form id="filter-form">
+        <input name="subject" placeholder="Filter by subject">
+        <input name="player" placeholder="Filter by player">
+        <button>Filter</button>
+      </form>
+      <form id="find-form">
+        <input name="id" placeholder="Card id">
+        <button>Find by id</button>
+      </form>
+      <table>
+        <thead>
+          <tr><th>Id</th><th>Player</th><th>Subject</th><th>Score</th><th>Type</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="cards"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Battle</h2>
+      <form id="battle-form">
+        <input name="first" placeholder="First player">
+        <input name="second" placeholder="Second player">
+        <button>Compare averages</button>
+      </form>
+      <p id="result"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
